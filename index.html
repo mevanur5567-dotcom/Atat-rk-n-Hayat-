@@ -3,15 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mustafa Kemal Atatürk'ün Hayatı</title>
+    <title>Mustafa Kemal Atatürk | Hayatı, Devrimleri ve Mirası</title>
     <style>
         :root {
-            --bg-color: #f8f6f2;
-            --card-bg: #ffffff;
-            --primary-red: #b31b1b;
-            --dark-text: #1f2421;
-            --muted-text: #555b57;
-            --gold-accent: #c59b27;
+            --bg-dark: #0e1013;
+            --bg-surface: #16191e;
+            --card-bg: #1c2026;
+            --silver-light: #e5e9f0;
+            --silver-mid: #b4bcc8;
+            --silver-dark: #6e7785;
+            --silver-gradient: linear-gradient(135deg, #f3f5f8 0%, #b8c0cc 45%, #7a8391 75%, #e2e6ed 100%);
+            --silver-glow: 0 0 22px rgba(216, 222, 233, 0.18);
+            --crimson-accent: #c92a2a;
+            --text-main: #f1f3f5;
+            --text-muted: #ced4da;
         }
 
         html {
@@ -25,251 +30,270 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--dark-text);
-            line-height: 1.7;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at top center, #1e232b 0%, #0e1013 70%);
+            color: var(--text-main);
+            line-height: 1.75;
         }
 
-        /* Üst Navigasyon ve Dil Çubuğu (Sayfa başında sabit, aşağı inince kaymaz) */
+        /* Üst Navigasyon ve Dil Çubuğu (En üstte sabit) */
         .top-bar {
-            background-color: #111111;
+            background: rgba(18, 21, 26, 0.96);
             position: relative;
             z-index: 1000;
-            border-bottom: 2px solid var(--gold-accent);
-            padding: 12px 15px;
+            border-bottom: 2px solid var(--silver-mid);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+            padding: 14px 16px;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
         .nav-buttons {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
+            gap: 7px;
             justify-content: center;
         }
 
         .nav-btn {
-            background-color: #262626;
-            color: #ffffff;
+            background: linear-gradient(180deg, #252a32 0%, #191c22 100%);
+            color: var(--silver-light);
             text-decoration: none;
-            font-size: 0.85rem;
-            padding: 6px 12px;
+            font-size: 0.83rem;
+            font-weight: 500;
+            padding: 6px 13px;
             border-radius: 20px;
-            border: 1px solid #444;
-            transition: all 0.2s ease;
+            border: 1px solid var(--silver-dark);
+            transition: all 0.25s ease;
         }
 
         .nav-btn:hover, .nav-btn:active {
-            background-color: var(--primary-red);
-            border-color: var(--primary-red);
+            background: var(--silver-gradient);
+            color: #0e1013;
+            border-color: #ffffff;
+            font-weight: 700;
         }
 
-        /* Açılır Dil Menüsü */
-        .lang-dropdown {
-            position: relative;
-            margin-left: auto;
-        }
-
-        .lang-toggle-btn {
-            background-color: var(--gold-accent);
-            color: #111111;
-            border: none;
-            padding: 7px 14px;
-            border-radius: 10px;
-            font-size: 0.88rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .lang-toggle-btn:hover {
-            background-color: #d8ae36;
-        }
-
-        .lang-menu {
-            display: none;
-            position: absolute;
-            right: 0;
-            top: 115%;
-            background-color: #1e1e1e;
-            border: 1px solid var(--gold-accent);
-            border-radius: 12px;
-            min-width: 175px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            overflow: hidden;
-            z-index: 2000;
-        }
-
-        .lang-menu.show {
-            display: block;
-        }
-
-        .lang-option {
-            width: 100%;
-            background: transparent;
-            border: none;
-            border-bottom: 1px solid #333;
-            color: #ffffff;
-            padding: 11px 15px;
-            text-align: left;
-            font-size: 0.92rem;
-            cursor: pointer;
+        /* Kesin Çalışan Dil Seçim Kutusu */
+        .lang-box {
             display: flex;
             align-items: center;
             gap: 8px;
-            transition: background 0.15s ease;
+            background: linear-gradient(180deg, #2a303a 0%, #1b1f26 100%);
+            border: 1.5px solid var(--silver-light);
+            box-shadow: var(--silver-glow);
+            padding: 6px 12px;
+            border-radius: 12px;
+            margin-left: auto;
         }
 
-        .lang-option:last-child {
-            border-bottom: none;
+        .lang-box label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--silver-light);
+            white-space: nowrap;
         }
 
-        .lang-option:hover, .lang-option.active {
-            background-color: var(--primary-red);
-            font-weight: bold;
-        }
-
-        /* Üst Giriş (Hero) Alanı */
-        header {
-            background: linear-gradient(135deg, #1a1a1a 0%, #3a0d0d 100%);
+        .lang-select {
+            background-color: #12151a;
             color: #ffffff;
+            border: 1px solid var(--silver-mid);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* Giriş (Hero) Alanı ve Gümüş Portre Çerçevesi */
+        header {
+            background: linear-gradient(180deg, #1b2028 0%, #111418 100%);
             text-align: center;
-            padding: 45px 20px;
-            border-bottom: 5px solid var(--primary-red);
+            padding: 50px 20px 45px;
+            border-bottom: 3px solid var(--silver-mid);
+            position: relative;
+        }
+
+        .silver-frame-portrait {
+            display: inline-block;
+            padding: 7px;
+            border-radius: 20px;
+            background: var(--silver-gradient);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75), 0 0 25px rgba(229, 233, 240, 0.25);
+            margin-bottom: 22px;
         }
 
         .hero-portrait {
-            width: 190px;
-            height: 230px;
+            display: block;
+            width: 200px;
+            height: 245px;
             object-fit: cover;
             object-position: top;
             border-radius: 14px;
-            border: 4px solid var(--gold-accent);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            margin-bottom: 20px;
+            border: 2px solid #16191e;
         }
 
         header h1 {
-            font-size: 2.3rem;
+            font-size: 2.5rem;
+            font-weight: 800;
             letter-spacing: 1px;
-            margin-bottom: 8px;
+            background: var(--silver-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
         }
 
         header p.dates {
             font-size: 1.2rem;
-            color: var(--gold-accent);
-            font-weight: bold;
-            margin-bottom: 15px;
+            color: var(--silver-mid);
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
         }
 
         header blockquote {
-            max-width: 650px;
+            max-width: 720px;
             margin: 0 auto;
+            padding: 16px 22px;
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 4px solid var(--silver-light);
+            border-right: 4px solid var(--silver-light);
+            border-radius: 10px;
             font-style: italic;
             font-size: 1.05rem;
-            color: #e0e0e0;
+            color: var(--silver-light);
         }
 
-        /* Ana İçerik ve Kartlar */
+        /* Ana İçerik ve Gümüş Çerçeveli Kartlar */
         .container {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 0 20px;
+            max-width: 940px;
+            margin: 45px auto;
+            padding: 0 18px;
         }
 
         .timeline-card {
+            background: linear-gradient(145deg, #21262e 0%, #171a20 100%);
+            border-radius: 20px;
+            padding: 4px;
+            background-image: var(--silver-gradient);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), var(--silver-glow);
+            margin-bottom: 42px;
+            scroll-margin-top: 25px;
+        }
+
+        .card-inner {
             background-color: var(--card-bg);
             border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
-            margin-bottom: 35px;
-            border-left: 6px solid var(--primary-red);
-            scroll-margin-top: 25px;
+        }
+
+        .image-wrapper {
+            padding: 12px 12px 0 12px;
+            background-color: #15181e;
         }
 
         .card-image {
             width: 100%;
-            max-height: 430px;
+            max-height: 450px;
             object-fit: cover;
             object-position: center;
             display: block;
-            border-bottom: 1px solid #eee;
+            border-radius: 12px;
+            border: 2px solid var(--silver-mid);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
         }
 
         .card-content {
-            padding: 25px 30px;
+            padding: 26px 30px 30px;
         }
 
         .badge {
             display: inline-block;
-            background-color: var(--primary-red);
-            color: #fff;
+            background: var(--silver-gradient);
+            color: #0e1013;
             font-size: 0.85rem;
-            font-weight: bold;
-            padding: 4px 12px;
+            font-weight: 800;
+            padding: 5px 14px;
             border-radius: 20px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
         }
 
         .card-content h2 {
-            font-size: 1.55rem;
-            color: var(--dark-text);
-            margin-bottom: 12px;
+            font-size: 1.65rem;
+            color: #ffffff;
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(180, 188, 200, 0.25);
+            padding-bottom: 10px;
         }
 
         .card-content p {
-            color: var(--muted-text);
-            font-size: 1.02rem;
+            color: var(--text-muted);
+            font-size: 1.03rem;
+            margin-bottom: 12px;
+        }
+
+        .card-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-box {
+            margin-top: 14px;
+            padding: 12px 16px;
+            background: rgba(229, 233, 240, 0.06);
+            border-left: 3px solid var(--silver-light);
+            border-radius: 8px;
+            font-size: 0.96rem;
+            color: var(--silver-light);
         }
 
         /* Yukarı Çık Butonu */
         .back-to-top {
             display: block;
             width: fit-content;
-            margin: 20px auto;
-            background-color: var(--primary-red);
-            color: #fff;
+            margin: 25px auto 10px;
+            background: var(--silver-gradient);
+            color: #0e1013;
             text-decoration: none;
-            padding: 10px 22px;
-            border-radius: 25px;
-            font-weight: bold;
+            padding: 12px 26px;
+            border-radius: 30px;
+            font-weight: 800;
             font-size: 0.95rem;
+            box-shadow: 0 6px 20px rgba(229, 233, 240, 0.25);
         }
 
         /* Alt Bilgi */
         footer {
-            background-color: #1a1a1a;
-            color: #cccccc;
+            background-color: #0a0c0e;
+            color: var(--silver-mid);
             text-align: center;
-            padding: 30px 20px;
-            margin-top: 40px;
+            padding: 35px 20px;
+            margin-top: 50px;
+            border-top: 2px solid var(--silver-dark);
             font-size: 0.95rem;
         }
 
         footer strong {
             color: #ffffff;
+            font-size: 1.05rem;
         }
 
         @media (max-width: 650px) {
             .top-bar {
                 justify-content: center;
             }
-            .lang-dropdown {
+            .lang-box {
                 margin-left: 0;
-            }
-            .lang-menu {
-                right: 50%;
-                transform: translateX(50%);
+                width: 100%;
+                justify-content: center;
             }
             header h1 {
-                font-size: 1.8rem;
+                font-size: 1.9rem;
             }
             .card-content {
                 padding: 20px;
@@ -282,38 +306,39 @@
 </head>
 <body id="top">
 
-    <!-- ÜST MENÜ BUTONLARI VE DİL DEĞİŞTİR AÇILIR MENÜSÜ -->
+    <!-- ÜST MENÜ BUTONLARI VE DİL DEĞİŞTİR SEÇİM KUTUSU -->
     <nav class="top-bar">
         <div class="nav-buttons">
-            <a href="#dogum" class="nav-btn" id="nav-dogum">Doğumu</a>
-            <a href="#cocukluk" class="nav-btn" id="nav-cocukluk">Çocukluğu</a>
-            <a href="#canakkale" class="nav-btn" id="nav-canakkale">Çanakkale</a>
-            <a href="#kurtulus" class="nav-btn" id="nav-kurtulus">Kurtuluş Savaşı</a>
-            <a href="#zafer" class="nav-btn" id="nav-zafer">Büyük Zafer</a>
-            <a href="#cumhuriyet" class="nav-btn" id="nav-cumhuriyet">Cumhuriyet</a>
-            <a href="#baris" class="nav-btn" id="nav-baris">Barış İlkesi</a>
-            <a href="#miras" class="nav-btn" id="nav-miras">Anıtkabir</a>
+            <a href="#dogum" class="nav-btn" id="nav-dogum">1. Doğumu</a>
+            <a href="#cocukluk" class="nav-btn" id="nav-cocukluk">2. Çocukluğu</a>
+            <a href="#canakkale" class="nav-btn" id="nav-canakkale">3. Çanakkale</a>
+            <a href="#kurtulus" class="nav-btn" id="nav-kurtulus">4. Kurtuluş Savaşı</a>
+            <a href="#zafer" class="nav-btn" id="nav-zafer">5. Büyük Zafer</a>
+            <a href="#cumhuriyet" class="nav-btn" id="nav-cumhuriyet">6. Cumhuriyet</a>
+            <a href="#baris" class="nav-btn" id="nav-baris">7. Barış İlkesi</a>
+            <a href="#anma" class="nav-btn" id="nav-anma">8. 10 Kasım & Anma</a>
+            <a href="#anitkabir" class="nav-btn" id="nav-anitkabir">9. Anıtkabir</a>
         </div>
 
-        <div class="lang-dropdown" id="lang-dropdown">
-            <button type="button" class="lang-toggle-btn" id="lang-toggle-btn">
-                🌐 <span id="lang-btn-label">Dil Değiştir</span> ▾
-            </button>
-            <div class="lang-menu" id="lang-menu">
-                <button type="button" class="lang-option active" data-lang="tr">🇹🇷 Türkçe</button>
-                <button type="button" class="lang-option" data-lang="en">🇬🇧 English</button>
-                <button type="button" class="lang-option" data-lang="de">🇩🇪 Deutsch</button>
-                <button type="button" class="lang-option" data-lang="fr">🇫🇷 Français</button>
-                <button type="button" class="lang-option" data-lang="es">🇪🇸 Español</button>
-                <button type="button" class="lang-option" data-lang="ja">🇯🇵 日本語</button>
-            </div>
+        <div class="lang-box">
+            <label for="language-select" id="lang-label">🌐 Dil Değiştir:</label>
+            <select id="language-select" class="lang-select" onchange="changeLanguage(this.value)">
+                <option value="tr" selected>🇹🇷 Türkçe</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="de">🇩🇪 Deutsch</option>
+                <option value="fr">🇫🇷 Français</option>
+                <option value="es">🇪🇸 Español</option>
+                <option value="ja">🇯🇵 日本語</option>
+            </select>
         </div>
     </nav>
 
-    <!-- GİRİŞ VE PORTRE -->
+    <!-- GİRİŞ VE GÜMÜŞ ÇERÇEVELİ PORTRE -->
     <header>
-        <img src="6b7016b4f964098b07dd68e0c0cb2cdb.jpg" alt="Mustafa Kemal Atatürk Portresi" class="hero-portrait">
-        <h1 id="hero-title">Mustafa Kemal Atatürk</h1>
+        <div class="silver-frame-portrait">
+            <img src="6b7016b4f964098b07dd68e0c0cb2cdb.jpg" alt="Mustafa Kemal Atatürk Portresi" class="hero-portrait">
+        </div>
+        <h1>Mustafa Kemal Atatürk</h1>
         <p class="dates">1881 – 1938</p>
         <blockquote id="hero-quote">"Benim naçiz vücudum elbet bir gün toprak olacaktır, ancak Türkiye Cumhuriyeti ilelebet payidar kalacaktır."</blockquote>
     </header>
@@ -322,38 +347,127 @@
 
         <!-- 1. BÖLÜM: DOĞUMU VE AİLESİ -->
         <section class="timeline-card" id="dogum">
-            <img src="adecdd5434f23d6a1c80a2ccec3e5c76.jpg" alt="Atatürk'ün Selanik'te Doğduğu Ev" class="card-image">
-            <div class="card-content">
-                <span class="badge" id="badge-1">1881 • Selanik</span>
-                <h2 id="title-1">Doğduğu Ev ve Ailesi</h2>
-                <p id="desc-1">Mustafa Kemal Atatürk, 1881 yılında Osmanlı İmparatorluğu'nun Selanik şehrinde, pembe boyalı üç katlı bu evde dünyaya geldi. Babası Ali Rıza Efendi, annesi ise Zübeyde Hanım'dır. Küçük yaşlardan itibaren meraklı, sorgulayıcı ve okumaya düşkün bir çocuk olarak yetişti.</p>
+            <div class="card-inner">
+                <div class="image-wrapper">
+                    <img src="adecdd5434f23d6a1c80a2ccec3e5c76.jpg" alt="Atatürk'ün Selanik'te Doğduğu Ev" class="card-image">
+                </div>
+                <div class="card-content">
+                    <span class="badge" id="badge-1">1881 • Selanik</span>
+                    <h2 id="title-1">Doğduğu Ev ve Ailesi</h2>
+                    <p id="desc-1a">Mustafa Kemal Atatürk, 1881 yılında Osmanlı İmparatorluğu'nun önemli liman ve kültür şehirlerinden biri olan Selanik'te, Koca Kasım Paşa Mahallesi Islahhane Caddesi üzerindeki pembe boyalı üç katlı bu evde dünyaya geldi.</p>
+                    <p id="desc-1b">Babası gümrük memurluğu ve kereste ticareti yapan Ali Rıza Efendi, annesi ise geleneklerine bağlı, eğitime büyük önem veren Zübeyde Hanım'dır. Kız kardeşi Makbule Hanım ile birlikte büyüyen Mustafa, küçük yaşlardan itibaren meraklı, özgür düşünceli ve araştırmacı bir yapıya sahipti.</p>
+                </div>
             </div>
         </section>
 
         <!-- 2. BÖLÜM: ÇOCUKLUK VE EĞİTİM YILLARI -->
         <section class="timeline-card" id="cocukluk">
-            <img src="2398519a600748210cb169693c4e3cea.jpg" alt="Atatürk'ün Çocukluk Yılları" class="card-image">
-            <div class="card-content">
-                <span class="badge" id="badge-2">1886 – 1905 • Eğitim Hayatı</span>
-                <h2 id="title-2">Çocukluğu ve Askeri Okul Yılları</h2>
-                <p id="desc-2">Eğitim hayatına Mahalle Mektebi'nde başlayan Mustafa, ardından modern eğitim veren Şemsi Efendi Mektebi'ne geçti. Asker olma hayaliyle Selanik Askeri Rüştiyesi'ne girdi ve matematik öğretmeni tarafından kendisine "Kemal" adı verildi. Manastır Askeri İdadisi ve İstanbul Harp Akademisi'ni başarıyla tamamlayarak Kurmay Yüzbaşı rütbesiyle mezun oldu.</p>
+            <div class="card-inner">
+                <div class="image-wrapper">
+                    <img src="2398519a600748210cb169693c4e3cea.jpg" alt="Atatürk'ün Çocukluk Yılları" class="card-image">
+                </div>
+                <div class="card-content">
+                    <span class="badge" id="badge-2">1886 – 1905 • Eğitim ve Askeri Okullar</span>
+                    <h2 id="title-2">Çocukluğu ve Askeri Eğitim Yılları</h2>
+                    <p id="desc-2a">Eğitim hayatına annesinin isteğiyle Mahalle Mektebi'nde başlayan Mustafa, kısa süre sonra babasının tercihiyle çağdaş eğitim yöntemleri uygulayan Şemsi Efendi Mektebi'ne geçti. Asker olma tutkusuyla gizlice girdiği sınavı kazanarak Selanik Askeri Rüştiyesi'ne kaydoldu.</p>
+                    <p id="desc-2b">Burada matematik öğretmeni Yüzbaşı Mustafa Efendi, olağanüstü başarısı nedeniyle kendisine "olgunluk" anlamına gelen "Kemal" adını verdi. Ardından Manastır Askeri İdadisi'ni, İstanbul Harp Okulu'nu ve 1905 yılında Harp Akademisi'ni Kurmay Yüzbaşı rütbesiyle başarıyla tamamladı.</p>
+                </div>
             </div>
         </section>
 
         <!-- 3. BÖLÜM: ÇANAKKALE DESTANI -->
         <section class="timeline-card" id="canakkale">
-            <img src="002d6f9f25d33029a2266f7b6f458370.jpg" alt="Çanakkale Cephesi" class="card-image">
-            <div class="card-content">
-                <span class="badge" id="badge-3">1915 • Çanakkale</span>
-                <h2 id="title-3">"Çanakkale Geçilmez!"</h2>
-                <p id="desc-3">I. Dünya Savaşı sırasında Anafartalar Grup Komutanı olarak görev yapan Mustafa Kemal, Conkbayırı ve Arıburnu'nda gösterdiği üstün askeri deha ile savaşın kaderini değiştirdi. "Ben size taarruzu emretmiyorum, ölmeyi emrediyorum!" sözleriyle tarihe geçen direnişi yönetti.</p>
+            <div class="card-inner">
+                <div class="image-wrapper">
+                    <img src="002d6f9f25d33029a2266f7b6f458370.jpg" alt="Çanakkale Cephesi" class="card-image">
+                </div>
+                <div class="card-content">
+                    <span class="badge" id="badge-3">1915 • Çanakkale Cephesi</span>
+                    <h2 id="title-3">"Çanakkale Geçilmez!" Destanı</h2>
+                    <p id="desc-3a">I. Dünya Savaşı sırasında 19. Tümen Komutanı ve Anafartalar Grup Komutanı olarak görev yapan Yarbay Mustafa Kemal, Arıburnu, Conkbayırı ve Anafartalar'da düşman çıkarmalarını durdurarak savaşın seyrini değiştirdi.</p>
+                    <div class="highlight-box" id="quote-3">"Ben size taarruzu emretmiyorum, ölmeyi emrediyorum! Biz ölünceye kadar geçecek zaman zarfında yerimize başka kuvvetler ve komutanlar geçebilir."</div>
+                </div>
             </div>
         </section>
 
         <!-- 4. BÖLÜM: KURTULUŞ SAVAŞI -->
         <section class="timeline-card" id="kurtulus">
-            <img src="93bfb61aba9a04e7980f0754d933894a.jpg" alt="Kuvayımilliye ve Milli Mücadele" class="card-image">
-            <div class="card-content">
-                <span class="badge" id="badge-4">19 Mayıs 1919 • Milli Mücadele</span>
-                <h2 id="title-4">Kurtuluş Savaşı'nın Başlangıcı</h2>
-                <p id="desc-4">Vatan
+            <div class="card-inner">
+                <div class="image-wrapper">
+                    <img src="93bfb61aba9a04e7980f0754d933894a.jpg" alt="Kuvayımilliye ve Milli Mücadele" class="card-image">
+                </div>
+                <div class="card-content">
+                    <span class="badge" id="badge-4">19 Mayıs 1919 • Milli Mücadele</span>
+                    <h2 id="title-4">Kurtuluş Savaşı'nın Başlangıcı ve TBMM</h2>
+                    <p id="desc-4a">Vatanın dört bir yanının işgal edilmesi üzerine Bandırma Vapuru ile 19 Mayıs 1919'da Samsun'a çıkarak bağımsızlık meşalesini yaktı. Havza ve Amasya Genelgeleri ile milletin bağımsızlığını yine milletin azim ve kararının kurtaracağını ilan etti.</p>
+                    <p id="desc-4b">Erzurum ve Sivas Kongreleri ile tüm direniş cemiyetlerini tek çatı altında birleştirdi ve 23 Nisan 1920'de Ankara'da Türkiye Büyük Millet Meclisi'ni açarak milli egemenliği resmen başlattı.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. BÖLÜM: BÜYÜK TAARRUZ -->
+        <section class="timeline-card" id="zafer">
+            <div class="card-inner">
+                <div class="image-wrapper">
+                    <img src="3ce9b38a3d3a95a92c1be24315a270bc.jpg" alt="Mustafa Kemal Atatürk ve Silah Arkadaşları" class="card-image">
+                </div>
+                <div class="card-content">
+                    <span class="badge" id="badge-5">30 Ağustos 1922 • Büyük Zafer</span>
+                    <h2 id="title-5">Başkomutanlık Meydan Muharebesi</h2>
+                    <p id="desc-5a">Sakarya Meydan Muharebesi'nde "Hattı müdafaa yoktur, sathı müdafaa vardır" stratejisiyle zafer kazanan Mustafa Kemal'e TBMM tarafından Gazi unvanı ve Mareşal rütbesi verildi.</p>
+                    <p id="desc-5b">26 Ağustos 1922 sabahı Kocatepe'den başlattığı Büyük Taarruz, 30 Ağustos'ta Dumlupınar'da kesin zaferle sonuçlandı ve 9 Eylül'de İzmir'in kurtarılmasıyla Anadolu işgalden tamamen temizlendi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. BÖLÜM: CUMHURİYETİN İLANI -->
+        <section class="timeline-card" id="cumhuriyet">
+            <div class="card-inner">
+                <div class="image-wrapper">
+                    <img src="d9e20d826eb975c43dcdebb9677081dc.jpg" alt="Cumhuriyeti Biz Böyle Kazandık" class="card-image">
+                </div>
+                <div class="card-content">
+                    <span class="badge" id="badge-6">29 Ekim 1923 • Cumhuriyet ve Devrimler</span>
+                    <h2 id="title-6">Cumhuriyetin İlanı ve Çağdaşlaşma</h2>
+                    <p id="desc-6a">29 Ekim 1923'te "Egemenlik kayıtsız şartsız milletindir" ilkesiyle Türkiye Cumhuriyeti ilan edildi ve Mustafa Kemal Atatürk oy birliğiyle ilk Cumhurbaşkanı seçildi.</p>
+                    <p id="desc-6b">Saltanat ve halifeliğin kaldırılması, Tevhid-i Tedrisat Kanunu, Harf Devrimi, Medeni Kanun'un kabulü ve Türk kadınına seçme-seçilme hakkı tanınması gibi devrimlerle Türkiye'yi çağdaş medeniyetler seviyesine taşıdı.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. BÖLÜM: YURTTA SULH CİHANDA SULH -->
+        <section class="timeline-card" id="baris">
+            <div class="card-inner">
+                <div class="image-wrapper">
+                    <img src="467329de16356ef3d18108fcf89768fc.jpg" alt="Yurtta Sulh Cihanda Sulh" class="card-image">
+                </div>
+                <div class="card-content">
+                    <span class="badge" id="badge-7">Barış, Bilim ve Vizyon</span>
+                    <h2 id="title-7">"Yurtta Sulh, Cihanda Sulh"</h2>
+                    <p id="desc-7a">Atatürk, dış politikada barışı esas alan yaklaşımıyla tüm dünyanın saygı duyduğu bir devlet adamı oldu. Sık sık yurt gezilerine çıkarak kara tahta başında halka okuma yazma öğretti, sanayiyi, tarımı ve sanatı bizzat destekledi.</p>
+                    <div class="highlight-box" id="quote-7">"Hayatta en hakiki mürşit ilimdir, fendir."</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. BÖLÜM: 10 KASIM VE SONSUZ SAYGI -->
+        <section class="timeline-card" id="anma">
+            <div class="card-inner">
+                <div class="image-wrapper">
+                    <img src="bc8fcff66086f7de8772e9afaa1e62f7.jpg" alt="10 Kasım Anma ve Türk Yıldızları" class="card-image">
+                </div>
+                <div class="card-content">
+                    <span class="badge" id="badge-8">10 Kasım 1938 • Sonsuz Saygı</span>
+                    <h2 id="title-8">10 Kasım ve Türk Milletinin Bağlılığı</h2>
+                    <p id="desc-8a">10 Kasım 1938 sabahı saat 09.05'te İstanbul Dolmabahçe Sarayı'nda hayata gözlerini yuman Mustafa Kemal Atatürk, tüm dünyada derin bir üzüntüyle uğurlandı.</p>
+                    <p id="desc-8b">Her yıl 10 Kasım'da ve milli bayramlarda milyonlarca insan ve Türk Hava Kuvvetleri'nin gösteri ekibi Türk Yıldızları, gökyüzünde ve yeryüzünde Atatürk'e olan minnet ve bağlılığını selamlamaktadır.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. BÖLÜM: ANITKABİR VE EBEDİ MİRASI -->
+        <section class="timeline-card" id="anitkabir">
+            <div class="card-inner">
+                <div class="image-wrapper">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/An%C4%B1tkabir%2C_Ankara%2C_Turkey_%28cropped%29.jpg/1280px-An%C4%B1tkabir%2C_Ankara%2C_Turkey_%28cropped%29.jpg" alt="Anıtkabir - Ankara" class="card-image">
+       
