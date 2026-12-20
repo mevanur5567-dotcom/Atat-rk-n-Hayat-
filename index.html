@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mustafa Kemal Atatürk'ün Hayatı</title>
+    <style>
+        :root {
+            --bg-color: #f8f6f2;
+            --card-bg: #ffffff;
+            --primary-red: #b31b1b;
+            --dark-text: #1f2421;
+            --muted-text: #555b57;
+            --gold-accent: #c59b27;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--dark-text);
+            line-height: 1.7;
+        }
+
+        /* Üst Giriş (Hero) Alanı */
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #3a0d0d 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 50px 20px;
+            border-bottom: 5px solid var(--primary-red);
+        }
+
+        .hero-portrait {
+            width: 190px;
+            height: 230px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 14px;
+            border: 4px solid var(--gold-accent);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 2.3rem;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        header p.dates {
+            font-size: 1.2rem;
+            color: var(--gold-accent);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        header blockquote {
+            max-width: 650px;
+            margin: 0 auto;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: #e0e0e0;
+        }
+
+        /* Ana İçerik ve Kartlar */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .timeline-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+            margin-bottom: 35px;
+            border-left: 6px solid var(--primary-red);
+            transition: transform 0.2s ease;
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-image {
+            width: 100%;
+            max-height: 430px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card-content {
+            padding: 25px 30px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--primary-red);
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .card-content h2 {
+            font-size: 1.55rem;
+            color: var(--dark-text);
+            margin-bottom: 12px;
+        }
+
+        .card-content p {
+            color: var(--muted-text);
+            font-size: 1.02rem;
+        }
+
+        /* Alt Bilgi */
+        footer {
+            background-color: #1a1a1a;
+            color: #cccccc;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            font-size: 0.95rem;
+        }
+
+        footer strong {
+            color: #ffffff;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            .card-content {
+                padding: 20px;
+            }
+            .card-image {
+                max-height: 290px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GİRİŞ VE PORTRE -->
+    <header>
+        <img src="6b7016b4f964098b07dd68e0c0cb2cdb.jpg" alt="Mustafa Kemal Atatürk Portresi" class="hero-portrait">
+        <h1>Mustafa Kemal Atatürk</h1>
+        <p class="dates">1881 – 1938</p>
+        <blockquote>"Benim naçiz vücudum elbet bir gün toprak olacaktır, ancak Türkiye Cumhuriyeti ilelebet payidar kalacaktır."</blockquote>
+    </header>
+
+    <main class="container">
+
+        <!-- 1. BÖLÜM: DOĞUMU VE AİLESİ -->
+        <section class="timeline-card">
+            <img src="adecdd5434f23d6a1c80a2ccec3e5c76.jpg" alt="Atatürk'ün Selanik'te Doğduğu Ev" class="card-image">
+            <div class="card-content">
+                <span class="badge">1881 • Selanik</span>
+                <h2>Doğduğu Ev ve Ailesi</h2>
+                <p>Mustafa Kemal Atatürk, 1881 yılında Osmanlı İmparatorluğu'nun Selanik şehrinde, pembe boyalı üç katlı bu evde dünyaya geldi. Babası Ali Rıza Efendi, annesi ise Zübeyde Hanım'dır. Küçük yaşlardan itibaren meraklı, sorgulayıcı ve okumaya düşkün bir çocuk olarak yetişti.</p>
+            </div>
+        </section>
+
+        <!-- 2. BÖLÜM: ÇOCUKLUK VE EĞİTİM YILLARI -->
+        <section class="timeline-card">
+            <img src="2398519a600748210cb169693c4e3cea.jpg" alt="Atatürk'ün Çocukluk Yılları" class="card-image">
+            <div class="card-content">
+                <span class="badge">1886 – 1905 • Eğitim Hayatı</span>
+                <h2>Çocukluğu ve Askeri Okul Yılları</h2>
+                <p>Eğitim hayatına Mahalle Mektebi'nde başlayan Mustafa, ardından modern eğitim veren Şemsi Efendi Mektebi'ne geçti. Asker olma hayaliyle Selanik Askeri Rüştiyesi'ne girdi ve matematik öğretmeni tarafından kendisine "Kemal" adı verildi. Manastır Askeri İdadisi ve İstanbul Harp Akademisi'ni başarıyla tamamlayarak Kurmay Yüzbaşı rütbesiyle mezun oldu.</p>
+            </div>
+        </section>
+
+        <!-- 3. BÖLÜM: ÇANAKKALE DESTANI -->
+        <section class="timeline-card">
+            <img src="002d6f9f25d33029a2266f7b6f458370.jpg" alt="Çanakkale Cephesi" class="card-image">
+            <div class="card-content">
+                <span class="badge">1915 • Çanakkale</span>
+                <h2>"Çanakkale Geçilmez!"</h2>
+                <p>I. Dünya Savaşı sırasında Anafartalar Grup Komutanı olarak görev yapan Mustafa Kemal, Conkbayırı ve Arıburnu'nda gösterdiği üstün askeri deha ile savaşın kaderini değiştirdi. "Ben size taarruzu emretmiyorum, ölmeyi emrediyorum!" sözleriyle tarihe geçen direnişi yönetti.</p>
+            </div>
+        </section>
+
+        <!-- 4. BÖLÜM: KURTULUŞ SAVAŞI -->
+        <section class="timeline-card">
+            <img src="93bfb61aba9a04e7980f0754d933894a.jpg" alt="Kuvayımilliye ve Milli Mücadele" class="card-image">
+            <div class="card-content">
+                <span class="badge">19 Mayıs 1919 • Milli Mücadele</span>
+                <h2>Kurtuluş Savaşı'nın Başlangıcı</h2>
+                <p>Vatanın işgal altına girmesi üzerine 19 Mayıs 1919'da Samsun'a çıkarak Kurtuluş Savaşı'nı başlattı. Amasya Genelgesi, Erzurum ve Sivas Kongreleri ile Türk milletini tek yürek haline getirdi ve 23 Nisan 1920'de Türkiye Büyük Millet Meclisi'ni açtı.</p>
+            </div>
+        </section>
+
+        <!-- 5. BÖLÜM: BÜYÜK TAARRUZ -->
+        <section class="timeline-card">
+            <img src="3ce9b38a3d3a95a92c1be24315a270bc.jpg" alt="Mustafa Kemal Atatürk ve Silah Arkadaşları" class="card-image">
+            <div class="card-content">
+                <span class="badge">30 Ağustos 1922 • Büyük Zafer</span>
+                <h2>Başkomutanlık Meydan Muharebesi</h2>
+                <p>Sakarya Meydan Muharebesi'nin ardından Gazi unvanı ve Mareşal rütbesi alan Mustafa Kemal, 26 Ağustos 1922'de Büyük Taarruz'u başlattı. 30 Ağustos'ta kazanılan kesin zaferle Anadolu düşman işgalinden tamamen kurtarıldı.</p>
+            </div>
+        </section>
+
+        <!-- 6. BÖLÜM: CUMHURİYETİN İLANI -->
+        <section class="timeline-card">
+            <img src="d9e20d826eb975c43dcdebb9677081dc.jpg" alt="Cumhuriyeti Biz Böyle Kazandık" class="card-image">
+            <div class="card-content">
+                <span class="badge">29 Ekim 1923 • Cumhuriyet</span>
+                <h2>Cumhuriyetin İlanı ve Devrimler</h2>
+                <p>29 Ekim 1923'te "Egemenlik kayıtsız şartsız milletindir" ilkesiyle Türkiye Cumhuriyeti ilan edildi ve Mustafa Kemal Atatürk ilk Cumhurbaşkanı seçildi. Eğitimden hukuka, harf devriminden kadın haklarına kadar çağdaşlaşma hamlelerini hayata geçirdi.</p>
+            </div>
+        </section>
+
+        <!-- 7. BÖLÜM: YURTTA SULH CİHANDA SULH -->
+        <section class="timeline-card">
+            <img src="467329de16356ef3d18108fcf89768fc.jpg" alt="Yurtta Sulh Cihanda Sulh" class="card-image">
+            <div class="card-content">
+                <span class="badge">Barış ve Vizyon</span>
+                <h2>"Yurtta Sulh, Cihanda Sulh"</h2>
+                <p>Atatürk, yalnızca büyük bir asker değil, aynı zamanda tüm dünyanın saygı duyduğu bir barış lideriydi. Yurt gezilerine çıkarak halkla iç içe olmuş, bilimi ve aklı her zaman en hakiki yol gösterici olarak görmüştür.</p>
+            </div>
+        </section>
+
+        <!-- 8. BÖLÜM: SONSUZLUK VE MİRAS -->
+        <section class="timeline-card">
+            <img src="bc8fcff66086f7de8772e9afaa1e62f7.jpg" alt="Anıtkabir Üzerinde Türk Yıldızları" class="card-image">
+            <div class="card-content">
+                <span class="badge">10 Kasım 1938 – Sonsuzluk</span>
+                <h2>Anıtkabir ve Ebedi Mirası</h2>
+                <p>10 Kasım 1938'de Dolmabahçe Sarayı'nda hayata gözlerini yuman Mustafa Kemal Atatürk, Ankara'daki ebedi istirahatgahı Anıtkabir'de yatmaktadır. Fikirleri, devrimleri ve ilkeleri nesilden nesile yaşamaya devam etmektedir.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p><strong>Saygı, Özlem ve Minnetle...</strong></p>
+        <p>Mustafa Kemal Atatürk Anısına Hazırlanmıştır.</p>
+    </footer>
+
+</body>
+</html>
