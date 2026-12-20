@@ -31,14 +31,13 @@
             line-height: 1.7;
         }
 
-        /* Üst Navigasyon ve Dil Çubuğu */
+        /* Üst Navigasyon ve Dil Çubuğu (Sayfa başında sabit, aşağı inince kaymaz) */
         .top-bar {
             background-color: #111111;
-            position: sticky;
-            top: 0;
+            position: relative;
             z-index: 1000;
             border-bottom: 2px solid var(--gold-accent);
-            padding: 10px 15px;
+            padding: 12px 15px;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
@@ -192,7 +191,7 @@
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
             margin-bottom: 35px;
             border-left: 6px solid var(--primary-red);
-            scroll-margin-top: 90px;
+            scroll-margin-top: 25px;
         }
 
         .card-image {
@@ -357,108 +356,4 @@
             <div class="card-content">
                 <span class="badge" id="badge-4">19 Mayıs 1919 • Milli Mücadele</span>
                 <h2 id="title-4">Kurtuluş Savaşı'nın Başlangıcı</h2>
-                <p id="desc-4">Vatanın işgal altına girmesi üzerine 19 Mayıs 1919'da Samsun'a çıkarak Kurtuluş Savaşı'nı başlattı. Amasya Genelgesi, Erzurum ve Sivas Kongreleri ile Türk milletini tek yürek haline getirdi ve 23 Nisan 1920'de Türkiye Büyük Millet Meclisi'ni açtı.</p>
-            </div>
-        </section>
-
-        <!-- 5. BÖLÜM: BÜYÜK TAARRUZ -->
-        <section class="timeline-card" id="zafer">
-            <img src="3ce9b38a3d3a95a92c1be24315a270bc.jpg" alt="Mustafa Kemal Atatürk ve Silah Arkadaşları" class="card-image">
-            <div class="card-content">
-                <span class="badge" id="badge-5">30 Ağustos 1922 • Büyük Zafer</span>
-                <h2 id="title-5">Başkomutanlık Meydan Muharebesi</h2>
-                <p id="desc-5">Sakarya Meydan Muharebesi'nin ardından Gazi unvanı ve Mareşal rütbesi alan Mustafa Kemal, 26 Ağustos 1922'de Büyük Taarruz'u başlattı. 30 Ağustos'ta kazanılan kesin zaferle Anadolu düşman işgalinden tamamen kurtarıldı.</p>
-            </div>
-        </section>
-
-        <!-- 6. BÖLÜM: CUMHURİYETİN İLANI -->
-        <section class="timeline-card" id="cumhuriyet">
-            <img src="d9e20d826eb975c43dcdebb9677081dc.jpg" alt="Cumhuriyeti Biz Böyle Kazandık" class="card-image">
-            <div class="card-content">
-                <span class="badge" id="badge-6">29 Ekim 1923 • Cumhuriyet</span>
-                <h2 id="title-6">Cumhuriyetin İlanı ve Devrimler</h2>
-                <p id="desc-6">29 Ekim 1923'te "Egemenlik kayıtsız şartsız milletindir" ilkesiyle Türkiye Cumhuriyeti ilan edildi ve Mustafa Kemal Atatürk ilk Cumhurbaşkanı seçildi. Eğitimden hukuka, harf devriminden kadın haklarına kadar çağdaşlaşma hamlelerini hayata geçirdi.</p>
-            </div>
-        </section>
-
-        <!-- 7. BÖLÜM: YURTTA SULH CİHANDA SULH -->
-        <section class="timeline-card" id="baris">
-            <img src="467329de16356ef3d18108fcf89768fc.jpg" alt="Yurtta Sulh Cihanda Sulh" class="card-image">
-            <div class="card-content">
-                <span class="badge" id="badge-7">Barış ve Vizyon</span>
-                <h2 id="title-7">"Yurtta Sulh, Cihanda Sulh"</h2>
-                <p id="desc-7">Atatürk, yalnızca büyük bir asker değil, aynı zamanda tüm dünyanın saygı duyduğu bir barış lideriydi. Yurt gezilerine çıkarak halkla iç içe olmuş, bilimi ve aklı her zaman en hakiki yol gösterici olarak görmüştür.</p>
-            </div>
-        </section>
-
-        <!-- 8. BÖLÜM: SONSUZLUK VE MİRAS -->
-        <section class="timeline-card" id="miras">
-            <img src="bc8fcff66086f7de8772e9afaa1e62f7.jpg" alt="Anıtkabir Üzerinde Türk Yıldızları" class="card-image">
-            <div class="card-content">
-                <span class="badge" id="badge-8">10 Kasım 1938 – Sonsuzluk</span>
-                <h2 id="title-8">Anıtkabir ve Ebedi Mirası</h2>
-                <p id="desc-8">10 Kasım 1938'de Dolmabahçe Sarayı'nda hayata gözlerini yuman Mustafa Kemal Atatürk, Ankara'daki ebedi istirahatgahı Anıtkabir'de yatmaktadır. Fikirleri, devrimleri ve ilkeleri nesilden nesile yaşamaya devam etmektedir.</p>
-            </div>
-        </section>
-
-        <a href="#top" class="back-to-top" id="btn-top">⬆ Başa Dön</a>
-
-    </main>
-
-    <footer>
-        <p><strong id="footer-1">Saygı, Özlem ve Minnetle...</strong></p>
-        <p id="footer-2">Mustafa Kemal Atatürk Anısına Hazırlanmıştır.</p>
-    </footer>
-
-    <script>
-        const translations = {
-            tr: {
-                "lang-btn-label": "Dil Değiştir",
-                "nav-dogum": "Doğumu",
-                "nav-cocukluk": "Çocukluğu",
-                "nav-canakkale": "Çanakkale",
-                "nav-kurtulus": "Kurtuluş Savaşı",
-                "nav-zafer": "Büyük Zafer",
-                "nav-cumhuriyet": "Cumhuriyet",
-                "nav-baris": "Barış İlkesi",
-                "nav-miras": "Anıtkabir",
-                "hero-quote": "\"Benim naçiz vücudum elbet bir gün toprak olacaktır, ancak Türkiye Cumhuriyeti ilelebet payidar kalacaktır.\"",
-                "badge-1": "1881 • Selanik",
-                "title-1": "Doğduğu Ev ve Ailesi",
-                "desc-1": "Mustafa Kemal Atatürk, 1881 yılında Osmanlı İmparatorluğu'nun Selanik şehrinde, pembe boyalı üç katlı bu evde dünyaya geldi. Babası Ali Rıza Efendi, annesi ise Zübeyde Hanım'dır. Küçük yaşlardan itibaren meraklı, sorgulayıcı ve okumaya düşkün bir çocuk olarak yetişti.",
-                "badge-2": "1886 – 1905 • Eğitim Hayatı",
-                "title-2": "Çocukluğu ve Askeri Okul Yılları",
-                "desc-2": "Eğitim hayatına Mahalle Mektebi'nde başlayan Mustafa, ardından modern eğitim veren Şemsi Efendi Mektebi'ne geçti. Asker olma hayaliyle Selanik Askeri Rüştiyesi'ne girdi ve matematik öğretmeni tarafından kendisine \"Kemal\" adı verildi. Manastır Askeri İdadisi ve İstanbul Harp Akademisi'ni başarıyla tamamlayarak Kurmay Yüzbaşı rütbesiyle mezun oldu.",
-                "badge-3": "1915 • Çanakkale",
-                "title-3": "\"Çanakkale Geçilmez!\"",
-                "desc-3": "I. Dünya Savaşı sırasında Anafartalar Grup Komutanı olarak görev yapan Mustafa Kemal, Conkbayırı ve Arıburnu'nda gösterdiği üstün askeri deha ile savaşın kaderini değiştirdi. \"Ben size taarruzu emretmiyorum, ölmeyi emrediyorum!\" sözleriyle tarihe geçen direnişi yönetti.",
-                "badge-4": "19 Mayıs 1919 • Milli Mücadele",
-                "title-4": "Kurtuluş Savaşı'nın Başlangıcı",
-                "desc-4": "Vatanın işgal altına girmesi üzerine 19 Mayıs 1919'da Samsun'a çıkarak Kurtuluş Savaşı'nı başlattı. Amasya Genelgesi, Erzurum ve Sivas Kongreleri ile Türk milletini tek yürek haline getirdi ve 23 Nisan 1920'de Türkiye Büyük Millet Meclisi'ni açtı.",
-                "badge-5": "30 Ağustos 1922 • Büyük Zafer",
-                "title-5": "Başkomutanlık Meydan Muharebesi",
-                "desc-5": "Sakarya Meydan Muharebesi'nin ardından Gazi unvanı ve Mareşal rütbesi alan Mustafa Kemal, 26 Ağustos 1922'de Büyük Taarruz'u başlattı. 30 Ağustos'ta kazanılan kesin zaferle Anadolu düşman işgalinden tamamen kurtarıldı.",
-                "badge-6": "29 Ekim 1923 • Cumhuriyet",
-                "title-6": "Cumhuriyetin İlanı ve Devrimler",
-                "desc-6": "29 Ekim 1923'te \"Egemenlik kayıtsız şartsız milletindir\" ilkesiyle Türkiye Cumhuriyeti ilan edildi ve Mustafa Kemal Atatürk ilk Cumhurbaşkanı seçildi. Eğitimden hukuka, harf devriminden kadın haklarına kadar çağdaşlaşma hamlelerini hayata geçirdi.",
-                "badge-7": "Barış ve Vizyon",
-                "title-7": "\"Yurtta Sulh, Cihanda Sulh\"",
-                "desc-7": "Atatürk, yalnızca büyük bir asker değil, aynı zamanda tüm dünyanın saygı duyduğu bir barış lideriydi. Yurt gezilerine çıkarak halkla iç içe olmuş, bilimi ve aklı her zaman en hakiki yol gösterici olarak görmüştür.",
-                "badge-8": "10 Kasım 1938 – Sonsuzluk",
-                "title-8": "Anıtkabir ve Ebedi Mirası",
-                "desc-8": "10 Kasım 1938'de Dolmabahçe Sarayı'nda hayata gözlerini yuman Mustafa Kemal Atatürk, Ankara'daki ebedi istirahatgahı Anıtkabir'de yatmaktadır. Fikirleri, devrimleri ve ilkeleri nesilden nesile yaşamaya devam etmektedir.",
-                "btn-top": "⬆ Başa Dön",
-                "footer-1": "Saygı, Özlem ve Minnetle...",
-                "footer-2": "Mustafa Kemal Atatürk Anısına Hazırlanmıştır."
-            },
-            en: {
-                "lang-btn-label": "Change Language",
-                "nav-dogum": "Birth",
-                "nav-cocukluk": "Childhood",
-                "nav-canakkale": "Gallipoli",
-                "nav-kurtulus": "Independence War",
-                "nav-zafer": "Great Victory",
-                "nav-cumhuriyet": "Republic",
-                "nav-baris": "Peace",
-                "nav-miras": "Anıtkabir",
-                "hero-quote": "\"My mortal bod
+                <p id="desc-4">Vatan
