@@ -69,27 +69,72 @@
             border-color: var(--primary-red);
         }
 
-        .lang-switcher {
-            display: flex;
-            gap: 5px;
+        /* Açılır Dil Menüsü */
+        .lang-dropdown {
+            position: relative;
             margin-left: auto;
         }
 
-        .lang-btn {
-            background-color: transparent;
-            color: #cccccc;
-            border: 1px solid var(--gold-accent);
-            padding: 5px 10px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .lang-btn.active {
+        .lang-toggle-btn {
             background-color: var(--gold-accent);
             color: #111111;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .lang-toggle-btn:hover {
+            background-color: #d8ae36;
+        }
+
+        .lang-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 115%;
+            background-color: #1e1e1e;
+            border: 1px solid var(--gold-accent);
+            border-radius: 12px;
+            min-width: 175px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            z-index: 2000;
+        }
+
+        .lang-menu.show {
+            display: block;
+        }
+
+        .lang-option {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #333;
+            color: #ffffff;
+            padding: 11px 15px;
+            text-align: left;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.15s ease;
+        }
+
+        .lang-option:last-child {
+            border-bottom: none;
+        }
+
+        .lang-option:hover, .lang-option.active {
+            background-color: var(--primary-red);
+            font-weight: bold;
         }
 
         /* Üst Giriş (Hero) Alanı */
@@ -147,7 +192,7 @@
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
             margin-bottom: 35px;
             border-left: 6px solid var(--primary-red);
-            scroll-margin-top: 85px;
+            scroll-margin-top: 90px;
         }
 
         .card-image {
@@ -185,200 +230,4 @@
             font-size: 1.02rem;
         }
 
-        /* Yukarı Çık Butonu */
-        .back-to-top {
-            display: block;
-            width: fit-content;
-            margin: 20px auto;
-            background-color: var(--primary-red);
-            color: #fff;
-            text-decoration: none;
-            padding: 10px 22px;
-            border-radius: 25px;
-            font-weight: bold;
-            font-size: 0.95rem;
-        }
-
-        /* Alt Bilgi */
-        footer {
-            background-color: #1a1a1a;
-            color: #cccccc;
-            text-align: center;
-            padding: 30px 20px;
-            margin-top: 40px;
-            font-size: 0.95rem;
-        }
-
-        footer strong {
-            color: #ffffff;
-        }
-
-        @media (max-width: 650px) {
-            .top-bar {
-                justify-content: center;
-            }
-            .lang-switcher {
-                margin-left: 0;
-            }
-            header h1 {
-                font-size: 1.8rem;
-            }
-            .card-content {
-                padding: 20px;
-            }
-            .card-image {
-                max-height: 290px;
-            }
-        }
-    </style>
-</head>
-<body id="top">
-
-    <!-- ÜST MENÜ BUTONLARI VE DİL SEÇENEĞİ -->
-    <nav class="top-bar">
-        <div class="nav-buttons">
-            <a href="#dogum" class="nav-btn" data-tr="Doğumu" data-en="Birth">Doğumu</a>
-            <a href="#cocukluk" class="nav-btn" data-tr="Çocukluğu" data-en="Childhood">Çocukluğu</a>
-            <a href="#canakkale" class="nav-btn" data-tr="Çanakkale" data-en="Gallipoli">Çanakkale</a>
-            <a href="#kurtulus" class="nav-btn" data-tr="Kurtuluş Savaşı" data-en="Independence War">Kurtuluş Savaşı</a>
-            <a href="#zafer" class="nav-btn" data-tr="Büyük Zafer" data-en="Great Victory">Büyük Zafer</a>
-            <a href="#cumhuriyet" class="nav-btn" data-tr="Cumhuriyet" data-en="Republic">Cumhuriyet</a>
-            <a href="#baris" class="nav-btn" data-tr="Barış İlkesi" data-en="Peace">Barış İlkesi</a>
-            <a href="#miras" class="nav-btn" data-tr="Anıtkabir" data-en="Anıtkabir">Anıtkabir</a>
-        </div>
-        <div class="lang-switcher">
-            <button class="lang-btn active" id="btn-tr" onclick="setLanguage('tr')">🇹🇷 TR</button>
-            <button class="lang-btn" id="btn-en" onclick="setLanguage('en')">🇬🇧 EN</button>
-        </div>
-    </nav>
-
-    <!-- GİRİŞ VE PORTRE -->
-    <header>
-        <img src="6b7016b4f964098b07dd68e0c0cb2cdb.jpg" alt="Mustafa Kemal Atatürk Portresi" class="hero-portrait">
-        <h1>Mustafa Kemal Atatürk</h1>
-        <p class="dates">1881 – 1938</p>
-        <blockquote 
-            data-tr="&quot;Benim naçiz vücudum elbet bir gün toprak olacaktır, ancak Türkiye Cumhuriyeti ilelebet payidar kalacaktır.&quot;" 
-            data-en="&quot;My mortal body will surely turn to dust one day, but the Republic of Turkey will endure forever.&quot;">
-            "Benim naçiz vücudum elbet bir gün toprak olacaktır, ancak Türkiye Cumhuriyeti ilelebet payidar kalacaktır."
-        </blockquote>
-    </header>
-
-    <main class="container">
-
-        <!-- 1. BÖLÜM: DOĞUMU VE AİLESİ -->
-        <section class="timeline-card" id="dogum">
-            <img src="adecdd5434f23d6a1c80a2ccec3e5c76.jpg" alt="Atatürk'ün Selanik'te Doğduğu Ev" class="card-image">
-            <div class="card-content">
-                <span class="badge" data-tr="1881 • Selanik" data-en="1881 • Thessaloniki">1881 • Selanik</span>
-                <h2 data-tr="Doğduğu Ev ve Ailesi" data-en="Birthplace and Family">Doğduğu Ev ve Ailesi</h2>
-                <p data-tr="Mustafa Kemal Atatürk, 1881 yılında Osmanlı İmparatorluğu'nun Selanik şehrinde, pembe boyalı üç katlı bu evde dünyaya geldi. Babası Ali Rıza Efendi, annesi ise Zübeyde Hanım'dır. Küçük yaşlardan itibaren meraklı, sorgulayıcı ve okumaya düşkün bir çocuk olarak yetişti."
-                   data-en="Mustafa Kemal Atatürk was born in 1881 in this three-story pink house in Thessaloniki, Ottoman Empire. His father was Ali Rıza Efendi and his mother was Zübeyde Hanım. From an early age, he grew up as a curious, questioning, and book-loving child.">
-                   Mustafa Kemal Atatürk, 1881 yılında Osmanlı İmparatorluğu'nun Selanik şehrinde, pembe boyalı üç katlı bu evde dünyaya geldi. Babası Ali Rıza Efendi, annesi ise Zübeyde Hanım'dır. Küçük yaşlardan itibaren meraklı, sorgulayıcı ve okumaya düşkün bir çocuk olarak yetişti.
-                </p>
-            </div>
-        </section>
-
-        <!-- 2. BÖLÜM: ÇOCUKLUK VE EĞİTİM YILLARI -->
-        <section class="timeline-card" id="cocukluk">
-            <img src="2398519a600748210cb169693c4e3cea.jpg" alt="Atatürk'ün Çocukluk Yılları" class="card-image">
-            <div class="card-content">
-                <span class="badge" data-tr="1886 – 1905 • Eğitim Hayatı" data-en="1886 – 1905 • Education">1886 – 1905 • Eğitim Hayatı</span>
-                <h2 data-tr="Çocukluğu ve Askeri Okul Yılları" data-en="Childhood and Military School Years">Çocukluğu ve Askeri Okul Yılları</h2>
-                <p data-tr="Eğitim hayatına Mahalle Mektebi'nde başlayan Mustafa, ardından modern eğitim veren Şemsi Efendi Mektebi'ne geçti. Asker olma hayaliyle Selanik Askeri Rüştiyesi'ne girdi ve matematik öğretmeni tarafından kendisine &quot;Kemal&quot; adı verildi. Manastır Askeri İdadisi ve İstanbul Harp Akademisi'ni başarıyla tamamlayarak Kurmay Yüzbaşı rütbesiyle mezun oldu."
-                   data-en="Starting his education at the local neighborhood school, Mustafa later transferred to the modern Şemsi Efendi School. Dreaming of becoming a soldier, he entered the Thessaloniki Military Junior High School, where his math teacher gave him the name &quot;Kemal&quot;. He graduated from the Istanbul War Academy as a Staff Captain.">
-                   Eğitim hayatına Mahalle Mektebi'nde başlayan Mustafa, ardından modern eğitim veren Şemsi Efendi Mektebi'ne geçti. Asker olma hayaliyle Selanik Askeri Rüştiyesi'ne girdi ve matematik öğretmeni tarafından kendisine "Kemal" adı verildi. Manastır Askeri İdadisi ve İstanbul Harp Akademisi'ni başarıyla tamamlayarak Kurmay Yüzbaşı rütbesiyle mezun oldu.
-                </p>
-            </div>
-        </section>
-
-        <!-- 3. BÖLÜM: ÇANAKKALE DESTANI -->
-        <section class="timeline-card" id="canakkale">
-            <img src="002d6f9f25d33029a2266f7b6f458370.jpg" alt="Çanakkale Cephesi" class="card-image">
-            <div class="card-content">
-                <span class="badge" data-tr="1915 • Çanakkale" data-en="1915 • Gallipoli">1915 • Çanakkale</span>
-                <h2 data-tr="&quot;Çanakkale Geçilmez!&quot;" data-en="&quot;Gallipoli is Impassable!&quot;">"Çanakkale Geçilmez!"</h2>
-                <p data-tr="I. Dünya Savaşı sırasında Anafartalar Grup Komutanı olarak görev yapan Mustafa Kemal, Conkbayırı ve Arıburnu'nda gösterdiği üstün askeri deha ile savaşın kaderini değiştirdi. &quot;Ben size taarruzu emretmiyorum, ölmeyi emrediyorum!&quot; sözleriyle tarihe geçen direnişi yönetti."
-                   data-en="Serving as the Commander of the Anafartalar Group during World War I, Mustafa Kemal changed the fate of the war with his military genius at Conkbayırı and Arıburnu, leading the historic resistance with his famous order: &quot;I do not order you to attack, I order you to die!&quot;">
-                   I. Dünya Savaşı sırasında Anafartalar Grup Komutanı olarak görev yapan Mustafa Kemal, Conkbayırı ve Arıburnu'nda gösterdiği üstün askeri deha ile savaşın kaderini değiştirdi. "Ben size taarruzu emretmiyorum, ölmeyi emrediyorum!" sözleriyle tarihe geçen direnişi yönetti.
-                </p>
-            </div>
-        </section>
-
-        <!-- 4. BÖLÜM: KURTULUŞ SAVAŞI -->
-        <section class="timeline-card" id="kurtulus">
-            <img src="93bfb61aba9a04e7980f0754d933894a.jpg" alt="Kuvayımilliye ve Milli Mücadele" class="card-image">
-            <div class="card-content">
-                <span class="badge" data-tr="19 Mayıs 1919 • Milli Mücadele" data-en="May 19, 1919 • National Struggle">19 Mayıs 1919 • Milli Mücadele</span>
-                <h2 data-tr="Kurtuluş Savaşı'nın Başlangıcı" data-en="Start of the War of Independence">Kurtuluş Savaşı'nın Başlangıcı</h2>
-                <p data-tr="Vatanın işgal altına girmesi üzerine 19 Mayıs 1919'da Samsun'a çıkarak Kurtuluş Savaşı'nı başlattı. Amasya Genelgesi, Erzurum ve Sivas Kongreleri ile Türk milletini tek yürek haline getirdi ve 23 Nisan 1920'de Türkiye Büyük Millet Meclisi'ni açtı."
-                   data-en="Upon the occupation of the homeland, he landed in Samsun on May 19, 1919, initiating the Turkish War of Independence. Through the Amasya Circular and the Erzurum and Sivas Congresses, he united the nation and opened the Grand National Assembly of Turkey on April 23, 1920.">
-                   Vatanın işgal altına girmesi üzerine 19 Mayıs 1919'da Samsun'a çıkarak Kurtuluş Savaşı'nı başlattı. Amasya Genelgesi, Erzurum ve Sivas Kongreleri ile Türk milletini tek yürek haline getirdi ve 23 Nisan 1920'de Türkiye Büyük Millet Meclisi'ni açtı.
-                </p>
-            </div>
-        </section>
-
-        <!-- 5. BÖLÜM: BÜYÜK TAARRUZ -->
-        <section class="timeline-card" id="zafer">
-            <img src="3ce9b38a3d3a95a92c1be24315a270bc.jpg" alt="Mustafa Kemal Atatürk ve Silah Arkadaşları" class="card-image">
-            <div class="card-content">
-                <span class="badge" data-tr="30 Ağustos 1922 • Büyük Zafer" data-en="August 30, 1922 • Great Victory">30 Ağustos 1922 • Büyük Zafer</span>
-                <h2 data-tr="Başkomutanlık Meydan Muharebesi" data-en="Battle of the Commander-in-Chief">Başkomutanlık Meydan Muharebesi</h2>
-                <p data-tr="Sakarya Meydan Muharebesi'nin ardından Gazi unvanı ve Mareşal rütbesi alan Mustafa Kemal, 26 Ağustos 1922'de Büyük Taarruz'u başlattı. 30 Ağustos'ta kazanılan kesin zaferle Anadolu düşman işgalinden tamamen kurtarıldı."
-                   data-en="Receiving the title of Gazi and the rank of Marshal after the Battle of Sakarya, Mustafa Kemal launched the Great Offensive on August 26, 1922. With the decisive victory on August 30, Anatolia was completely liberated from occupation.">
-                   Sakarya Meydan Muharebesi'nin ardından Gazi unvanı ve Mareşal rütbesi alan Mustafa Kemal, 26 Ağustos 1922'de Büyük Taarruz'u başlattı. 30 Ağustos'ta kazanılan kesin zaferle Anadolu düşman işgalinden tamamen kurtarıldı.
-                </p>
-            </div>
-        </section>
-
-        <!-- 6. BÖLÜM: CUMHURİYETİN İLANI -->
-        <section class="timeline-card" id="cumhuriyet">
-            <img src="d9e20d826eb975c43dcdebb9677081dc.jpg" alt="Cumhuriyeti Biz Böyle Kazandık" class="card-image">
-            <div class="card-content">
-                <span class="badge" data-tr="29 Ekim 1923 • Cumhuriyet" data-en="October 29, 1923 • Republic">29 Ekim 1923 • Cumhuriyet</span>
-                <h2 data-tr="Cumhuriyetin İlanı ve Devrimler" data-en="Proclamation of the Republic and Reforms">Cumhuriyetin İlanı ve Devrimler</h2>
-                <p data-tr="29 Ekim 1923'te &quot;Egemenlik kayıtsız şartsız milletindir&quot; ilkesiyle Türkiye Cumhuriyeti ilan edildi ve Mustafa Kemal Atatürk ilk Cumhurbaşkanı seçildi. Eğitimden hukuka, harf devriminden kadın haklarına kadar çağdaşlaşma hamlelerini hayata geçirdi."
-                   data-en="On October 29, 1923, the Republic of Turkey was proclaimed with the principle &quot;Sovereignty unconditionally belongs to the nation,&quot; and Mustafa Kemal Atatürk was elected its first President. He carried out sweeping reforms in education, law, the alphabet, and women's rights.">
-                   29 Ekim 1923'te "Egemenlik kayıtsız şartsız milletindir" ilkesiyle Türkiye Cumhuriyeti ilan edildi ve Mustafa Kemal Atatürk ilk Cumhurbaşkanı seçildi. Eğitimden hukuka, harf devriminden kadın haklarına kadar çağdaşlaşma hamlelerini hayata geçirdi.
-                </p>
-            </div>
-        </section>
-
-        <!-- 7. BÖLÜM: YURTTA SULH CİHANDA SULH -->
-        <section class="timeline-card" id="baris">
-            <img src="467329de16356ef3d18108fcf89768fc.jpg" alt="Yurtta Sulh Cihanda Sulh" class="card-image">
-            <div class="card-content">
-                <span class="badge" data-tr="Barış ve Vizyon" data-en="Peace and Vision">Barış ve Vizyon</span>
-                <h2 data-tr="&quot;Yurtta Sulh, Cihanda Sulh&quot;" data-en="&quot;Peace at Home, Peace in the World&quot;">"Yurtta Sulh, Cihanda Sulh"</h2>
-                <p data-tr="Atatürk, yalnızca büyük bir asker değil, aynı zamanda tüm dünyanın saygı duyduğu bir barış lideriydi. Yurt gezilerine çıkarak halkla iç içe olmuş, bilimi ve aklı her zaman en hakiki yol gösterici olarak görmüştür."
-                   data-en="Atatürk was not only a great soldier, but also a peace leader respected worldwide. He traveled across the country to stay close to the people and always regarded science and reason as the truest guide in life.">
-                   Atatürk, yalnızca büyük bir asker değil, aynı zamanda tüm dünyanın saygı duyduğu bir barış lideriydi. Yurt gezilerine çıkarak halkla iç içe olmuş, bilimi ve aklı her zaman en hakiki yol gösterici olarak görmüştür.
-                </p>
-            </div>
-        </section>
-
-        <!-- 8. BÖLÜM: SONSUZLUK VE MİRAS -->
-        <section class="timeline-card" id="miras">
-            <img src="bc8fcff66086f7de8772e9afaa1e62f7.jpg" alt="Anıtkabir Üzerinde Türk Yıldızları" class="card-image">
-            <div class="card-content">
-                <span class="badge" data-tr="10 Kasım 1938 – Sonsuzluk" data-en="November 10, 1938 – Eternity">10 Kasım 1938 – Sonsuzluk</span>
-                <h2 data-tr="Anıtkabir ve Ebedi Mirası" data-en="Anıtkabir and Eternal Legacy">Anıtkabir ve Ebedi Mirası</h2>
-                <p data-tr="10 Kasım 1938'de Dolmabahçe Sarayı'nda hayata gözlerini yuman Mustafa Kemal Atatürk, Ankara'daki ebedi istirahatgahı Anıtkabir'de yatmaktadır. Fikirleri, devrimleri ve ilkeleri nesilden nesile yaşamaya devam etmektedir."
-                   data-en="Passing away on November 10, 1938, at Dolmabahçe Palace, Mustafa Kemal Atatürk rests in his eternal mausoleum, Anıtkabir, in Ankara. His ideas, reforms, and principles continue to live on from generation to generation.">
-                   10 Kasım 1938'de Dolmabahçe Sarayı'nda hayata gözlerini yuman Mustafa Kemal Atatürk, Ankara'daki ebedi istirahatgahı Anıtkabir'de yatmaktadır. Fikirleri, devrimleri ve ilkeleri nesilden nesile yaşamaya devam etmektedir.
-                </p>
-            </div>
-        </section>
-
-        <a href="#top" class="back-to-top" data-tr="⬆ Başa Dön" data-en="⬆ Back to Top">⬆ Başa Dön</a>
-
-    </main>
-
-    <footer>
-        <p><strong data-tr="Saygı, Özlem ve Minnetle..." data-en="With Respect, Longing, and Gratitude...">Saygı, Özlem ve Minnetle...</strong></p>
-        <p data-tr="Mustafa Kemal Atatürk Anısına Hazırlanmıştır." data-en="Created in Memory of Mustafa Kemal Atatürk.">Mustafa Kemal Atatürk Anısına Hazırlanmıştır.</p>
-    </footer>
-
-    <script>
-        function setLanguage(lang) {
-            docum
+        /* Yukarı Ç
